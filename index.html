@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Paravíasi — Intrusion Protocol</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Paravíasi — a web-based intrusion ops ARG. Unlock hidden doors, complete missions, and rise through the operator ranks."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================
+       Boot / Loading Screen
+  ========================== -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-inner">
+      <div class="boot-logo-stack">
+        <div class="boot-symbol">π</div>
+        <div class="boot-title-group">
+          <h1 class="boot-title">Paravíasi</h1>
+          <p class="boot-subtitle">INTRUSION PROTOCOL // ONLINE</p>
+        </div>
+      </div>
+
+      <div class="boot-progress-block">
+        <div class="boot-progress-bar">
+          <div class="boot-progress-fill" id="boot-progress-fill"></div>
+        </div>
+        <div class="boot-status-line">
+          <span id="boot-status-label">Initializing intrusion core…</span>
+          <span id="boot-status-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="boot-log" id="boot-log">
+        <!-- Populated by script with fake system log lines -->
+      </div>
+
+      <div class="boot-footer">
+        <span class="boot-footer-label">PROTOCOL CODE:</span>
+        <span class="boot-footer-value">PV-ΣIGMA-01</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       App Shell
+  ========================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- ====== Top Bar / Status ====== -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button class="brand-mark hidden-trigger" id="brand-trapdoor" aria-label="Paravíasi logo">
+          <span class="brand-symbol">π</span>
+        </button>
+        <div class="title-group">
+          <h1 class="app-title">Paravíasi</h1>
+          <p class="app-subtitle">Intrusion Ops Console</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="top-status">
+          <div class="operator-id">
+            <span class="operator-label">OPERATOR</span>
+            <span class="operator-handle" id="operator-handle">GUEST-00</span>
+          </div>
+
+          <div class="operator-rank-block">
+            <span class="rank-label">RANK</span>
+            <span class="rank-value" id="operator-rank">INITIATE</span>
+          </div>
+
+          <div class="xp-block">
+            <div class="xp-header">
+              <span class="xp-label">XP</span>
+              <span class="xp-numbers">
+                <span id="xp-current">0</span>/<span id="xp-next">100</span>
+              </span>
+            </div>
+            <div class="xp-bar">
+              <div class="xp-fill" id="xp-fill"></div>
+            </div>
+            <span class="level-label">
+              LVL <span id="operator-level">1</span>
+            </span>
+          </div>
+
+          <div class="signal-indicator" id="signal-indicator" aria-label="Network status">
+            <span class="signal-dot"></span>
+            <span class="signal-text">LINK: SECURE</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====== Main Layout ====== -->
+    <div class="app-layout">
+      <!-- ====== Side Nav (Desktop) ====== -->
+      <nav class="side-nav" aria-label="Primary">
+        <button class="nav-item active" data-target="view-dashboard">
+          <span class="nav-icon">◎</span>
+          <span class="nav-label">Overview</span>
+        </button>
+        <button class="nav-item" data-target="view-missions">
+          <span class="nav-icon">✹</span>
+          <span class="nav-label">Missions</span>
+        </button>
+        <button class="nav-item" data-target="view-terminal">
+          <span class="nav-icon">›_</span>
+          <span class="nav-label">Terminal</span>
+        </button>
+        <button class="nav-item" data-target="view-recon">
+          <span class="nav-icon">⌖</span>
+          <span class="nav-label">Recon</span>
+        </button>
+        <button class="nav-item" data-target="view-archive">
+          <span class="nav-icon">∞</span>
+          <span class="nav-label">Archive</span>
+        </button>
+        <button class="nav-item" data-target="view-settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label">Control</span>
+        </button>
+      </nav>
+
+      <!-- ====== Main Content Area ====== -->
+      <main class="main-area" id="main-area">
+        <!-- =========================
+             View: Dashboard
+        ========================== -->
+        <section
+          id="view-dashboard"
+          class="app-view active"
+          aria-label="Overview"
+        >
+          <div class="grid dashboard-grid">
+            <!-- Operator Summary Card -->
+            <section class="panel panel-summary">
+              <header class="panel-header">
+                <h2 class="panel-title">Operator Status</h2>
+                <span class="panel-tag" id="operator-threat-tag">Clearance: LOW</span>
+              </header>
+              <div class="panel-body">
+                <div class="summary-main">
+                  <div class="summary-line">
+                    <span class="summary-label">Codename</span>
+                    <span class="summary-value" id="summary-codename">GHOST-LITE</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="summary-label">Current Mission</span>
+                    <span class="summary-value" id="summary-mission">None assigned</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="summary-label">Intrusions Completed</span>
+                    <span class="summary-value" id="summary-completed">0</span>
+                  </div>
+                </div>
+                <div class="summary-flags">
+                  <div class="flag-chip flag-neutral" id="flag-integrity">
+                    SYSTEM INTEGRITY: STABLE
+                  </div>
+                  <div class="flag-chip flag-neutral" id="flag-stealth">
+                    STEALTH RATING: UNKNOWN
+                  </div>
+                </div>
+              </div>
+              <footer class="panel-footer">
+                <button class="btn btn-primary" data-open-modal="modal-onboard">
+                  Begin First Intrusion
+                </button>
+              </footer>
+            </section>
+
+            <!-- Live Metrics Card -->
+            <section class="panel panel-metrics">
+              <header class="panel-header">
+                <h2 class="panel-title">Telemetry</h2>
+                <span class="panel-tag">Live</span>
+              </header>
+              <div class="panel-body metrics-body">
+                <div class="metric">
+                  <span class="metric-label">Ops Heat</span>
+                  <span class="metric-value" id="metric-heat">0%</span>
+                  <div class="metric-bar">
+                    <div class="metric-fill" id="metric-heat-fill"></div>
+                  </div>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Trace Risk</span>
+                  <span class="metric-value" id="metric-trace">0%</span>
+                  <div class="metric-bar">
+                    <div class="metric-fill" id="metric-trace-fill"></div>
+                  </div>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Ops Sync</span>
+                  <span class="metric-value" id="metric-sync">100%</span>
+                  <div class="metric-bar">
+                    <div class="metric-fill" id="metric-sync-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Mission Teaser / Activity Feed -->
+            <section class="panel panel-feed">
+              <header class="panel-header">
+                <h2 class="panel-title">Signal Feed</h2>
+                <span class="panel-tag">Live</span>
+              </header>
+              <div class="panel-body feed-body" id="feed-list">
+                <!-- Populated by script with log-style entries -->
+              </div>
+              <footer class="panel-footer">
+                <button class="btn btn-ghost" data-target="view-missions">
+                  View Mission Board
+                </button>
+              </footer>
+            </section>
+          </div>
+        </section>
+
+        <!-- =========================
+             View: Missions
+        ========================== -->
+        <section
+          id="view-missions"
+          class="app-view"
+          aria-label="Missions"
+        >
+          <header class="view-header">
+            <div>
+              <h2 class="view-title">Mission Board</h2>
+              <p class="view-subtitle">
+                Live contract queue. Complete objectives to gain XP, raise rank, and unlock new ops.
+              </p>
+            </div>
+            <div class="view-controls">
+              <select id="mission-filter" class="select">
+                <option value="all">All</option>
+                <option value="available">Available</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </header>
+
+          <div class="mission-grid" id="mission-grid">
+            <!-- Example mission card templates (cloned / modified by script) -->
+            <article
+              class="mission-card"
+              data-mission-id="M-BOOT"
+              data-mission-state="available"
+            >
+              <header class="mission-header">
+                <span class="mission-tag mission-tag-easy">Tier I</span>
+                <h3 class="mission-title">Handshake Intrusion</h3>
+              </header>
+              <p class="mission-desc">
+                Breach an access point, identify entry vectors, and exit clean without raising heat.
+              </p>
+              <div class="mission-meta">
+                <span class="mission-xp">+25 XP</span>
+                <span class="mission-duration">~3 min</span>
+              </div>
+              <footer class="mission-footer">
+                <button class="btn btn-primary" data-start-mission="M-BOOT">
+                  Initiate
+                </button>
+                <button class="btn btn-ghost" data-open-mission-detail="M-BOOT">
+                  Details
+                </button>
+              </footer>
+            </article>
+
+            <article
+              class="mission-card"
+              data-mission-id="M-TRACE"
+              data-mission-state="locked"
+            >
+              <header class="mission-header">
+                <span class="mission-tag mission-tag-med">Tier II</span>
+                <h3 class="mission-title">Ghost Trace</h3>
+              </header>
+              <p class="mission-desc">
+                Navigate fake logs, identify the trace route, and scrub your signature before time expires.
+              </p>
+              <div class="mission-meta">
+                <span class="mission-xp">+60 XP</span>
+                <span class="mission-duration">~5 min</span>
+              </div>
+              <footer class="mission-footer">
+                <button class="btn btn-disabled" disabled>
+                  Locked
+                </button>
+                <span class="mission-requirement">Req: Rank &ldquo;PROXY&rdquo;</span>
+              </footer>
+            </article>
+
+            <article
+              class="mission-card secret-mission-placeholder"
+              data-mission-id="M-HIDDEN"
+              data-mission-state="hidden"
+            >
+              <header class="mission-header">
+                <span class="mission-tag mission-tag-secret">???</span>
+                <h3 class="mission-title">Redacted Contract</h3>
+              </header>
+              <p class="mission-desc">
+                This operation does not exist. Uncover the correct intrusion phrase to reveal it.
+              </p>
+              <div class="mission-meta">
+                <span class="mission-xp">??? XP</span>
+                <span class="mission-duration">Unknown</span>
+              </div>
+              <footer class="mission-footer">
+                <button
+                  class="btn btn-ghost hidden-trigger"
+                  id="mission-secret-trigger"
+                >
+                  Interface anomaly
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================
+             View: Terminal
+        ========================== -->
+        <section
+          id="view-terminal"
+          class="app-view"
+          aria-label="Terminal"
+        >
+          <header class="view-header">
+            <div>
+              <h2 class="view-title">Terminal</h2>
+              <p class="view-subtitle">
+                Issue commands to your operator runtime. Some commands will unlock hidden content.
+              </p>
+            </div>
+          </header>
+
+          <div class="terminal-shell">
+            <div class="terminal-output" id="terminal-output">
+              <!-- Script prints lines here -->
+            </div>
+            <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+              <label for="terminal-input" class="terminal-prompt">
+                <span class="terminal-prefix">guest@paraviasi:~$</span>
+              </label>
+              <input
+                id="terminal-input"
+                class="terminal-input"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                aria-label="Terminal input"
+              />
+            </form>
+          </div>
+
+          <div class="terminal-hint">
+            Try commands like: <code>help</code>, <code>status</code>, or something less obvious.
+          </div>
+        </section>
+
+        <!-- =========================
+             View: Recon
+        ========================== -->
+        <section
+          id="view-recon"
+          class="app-view"
+          aria-label="Recon"
+        >
+          <header class="view-header">
+            <div>
+              <h2 class="view-title">Recon Grid</h2>
+              <p class="view-subtitle">
+                Nodes, cams, and data points. Some tiles trigger intel, XP, and unlocks.
+              </p>
+            </div>
+          </header>
+
+          <div class="recon-grid" id="recon-grid">
+            <!-- Script will generate recon tiles -->
+          </div>
+        </section>
+
+        <!-- =========================
+             View: Archive
+        ========================== -->
+        <section
+          id="view-archive"
+          class="app-view"
+          aria-label="Archive"
+        >
+          <header class="view-header">
+            <div>
+              <h2 class="view-title">Dark Archive</h2>
+              <p class="view-subtitle">
+                Declassified fragments, lore, and intel unlocked as you rank up.
+              </p>
+            </div>
+          </header>
+
+          <div class="archive-list" id="archive-list">
+            <!-- Entries injected by script -->
+          </div>
+        </section>
+
+        <!-- =========================
+             View: Settings / Control
+        ========================== -->
+        <section
+          id="view-settings"
+          class="app-view"
+          aria-label="Control Center"
+        >
+          <header class="view-header">
+            <div>
+              <h2 class="view-title">Control Center</h2>
+              <p class="view-subtitle">
+                Adjust difficulty profile, visuals, and accessibility options.
+              </p>
+            </div>
+          </header>
+
+          <div class="settings-grid">
+            <section class="panel">
+              <header class="panel-header">
+                <h3 class="panel-title">Runtime</h3>
+              </header>
+              <div class="panel-body settings-body">
+                <div class="setting-row">
+                  <span class="setting-label">Difficulty</span>
+                  <select id="setting-difficulty" class="select">
+                    <option value="story">Story</option>
+                    <option value="standard">Standard</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Hints</span>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-hints" checked />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-header">
+                <h3 class="panel-title">Visuals</h3>
+              </header>
+              <div class="panel-body settings-body">
+                <div class="setting-row">
+                  <span class="setting-label">Motion</span>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-motion" checked />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Noise Layer</span>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-noise" checked />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-header">
+                <h3 class="panel-title">Session</h3>
+              </header>
+              <div class="panel-body settings-body">
+                <div class="setting-row">
+                  <span class="setting-label">Reset Progress</span>
+                  <button class="btn btn-ghost" id="btn-reset-progress">
+                    Wipe Intrusion Log
+                  </button>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Export Session</span>
+                  <button class="btn btn-ghost" id="btn-export-session">
+                    Download Intel Snapshot
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- =========================
+             View: Hidden Backdoor
+        ========================== -->
+        <section
+          id="view-backdoor"
+          class="app-view backdoor-view hidden"
+          aria-label="Backdoor"
+        >
+          <header class="view-header">
+            <div>
+              <h2 class="view-title">Backdoor Channel</h2>
+              <p class="view-subtitle">
+                This space is not part of the official runtime. You were not meant to find it.
+              </p>
+            </div>
+          </header>
+
+          <div class="backdoor-inner">
+            <div class="backdoor-panel">
+              <p id="backdoor-message">
+                Listening for unauthorized phrases…
+              </p>
+              <button class="btn btn-primary" id="btn-backdoor-mission">
+                Bind Redacted Contract
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ====== Thumb Nav (Mobile) ====== -->
+    <nav class="thumb-nav" id="thumb-nav" aria-label="Bottom navigation">
+      <button class="thumb-item active" data-target="view-dashboard">
+        <span class="thumb-icon">◎</span>
+        <span class="thumb-label">Overview</span>
+      </button>
+      <button class="thumb-item" data-target="view-missions">
+        <span class="thumb-icon">✹</span>
+        <span class="thumb-label">Missions</span>
+      </button>
+      <button class="thumb-item" data-target="view-terminal">
+        <span class="thumb-icon">›_</span>
+        <span class="thumb-label">Terminal</span>
+      </button>
+      <button class="thumb-item" data-target="view-recon">
+        <span class="thumb-icon">⌖</span>
+        <span class="thumb-label">Recon</span>
+      </button>
+      <button class="thumb-item" data-target="view-settings">
+        <span class="thumb-icon">⚙</span>
+        <span class="thumb-label">Control</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================
+       Modals / Overlays
+  ========================== -->
+  <div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <h2 class="modal-title" id="modal-title">Modal Title</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
+      </header>
+      <div class="modal-body" id="modal-body">
+        <!-- Injected content -->
+      </div>
+      <footer class="modal-footer" id="modal-footer">
+        <!-- Injected buttons -->
+      </footer>
+    </div>
+  </div>
+
+  <!-- Onboarding modal content template -->
+  <template id="tpl-modal-onboard">
+    <div class="modal-body-inner">
+      <p>
+        Welcome to <strong>Paravíasi</strong>, an intrusion operations console.
+        This console persists your operator profile locally in your browser.
+      </p>
+      <p>
+        Complete missions, unlock hidden channels, and rise through the operator ranks.
+        Some paths are visible. Most are not.
+      </p>
+    </div>
+  </template>
+
+  <!-- Mission detail template -->
+  <template id="tpl-mission-detail">
+    <div class="mission-detail">
+      <div class="mission-detail-header">
+        <span class="mission-detail-tag"></span>
+        <h3 class="mission-detail-title"></h3>
+      </div>
+      <p class="mission-detail-body"></p>
+      <ul class="mission-detail-objectives" id="mission-detail-objectives">
+        <!-- List items injected by script -->
+      </ul>
+    </div>
+  </template>
+
+  <!-- Toast / Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite">
+    <!-- Toasts appended here -->
+  </div>
+
+  <!-- Screen Noise / FX Layers -->
+  <div class="fx-layer fx-noise" id="fx-noise"></div>
+  <div class="fx-layer fx-gradient" id="fx-gradient"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
